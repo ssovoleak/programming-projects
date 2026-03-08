@@ -1,0 +1,172 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Adoption Application Form</title>
+    <link rel="stylesheet" href="{% static 'adoption/style.css' %}">
+</head>
+<body>
+
+<header class="navbar">
+    <nav class="navlinks">
+        <div class="nav-left">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'browse_pets' %}">Browse Pets</a>
+
+            {% if user.is_authenticated %}
+                <a href="{% url 'my_application' %}">My Applications</a>
+            {% else %}
+                <a href="{% url 'register' %}">Register Account</a>
+            {% endif %}
+        </div>
+
+        {% if user.is_authenticated %}
+        <div class="nav-right">
+            Welcome, {{ user.first_name }}
+        <a href="{% url 'logout' %}">Log out</a>
+        {% endif %}</div>
+    </nav>
+</header>
+
+  <div class="container">
+    <h2>Adoption Application Form</h2>
+
+    <form id="adoptionForm" action="{% url 'submit_application' %}" method="POST">
+        {% csrf_token %}
+
+        <div class="row">
+            <div class="group">
+                <label for="animal_id">Select Pet:</label>
+                <select id="animal_id" name="animal_id" required>
+                  <option value="">--Select Pet--</option>
+                  {% for pet in pets %}
+                  <option value="{{ pet.id }}"
+                    {% if selected_pet and selected_pet.id == pet.id %}selected{% endif %}>
+                    {{ pet.name }} ({{ pet.species }})
+                  </option>
+                  {% endfor %}
+                </select>
+                <span class="error" id="petError"></span>
+            </div>
+
+            <div class="group">
+              <label for="first_name">First Name: </label>
+              <input type="text" id="first_name" name="first_name" value="{{ request.user.first_name }}">
+              <span class="error" id="firstNameError"></span>
+            </div>
+
+            <div class="group">
+              <label for="last_name">Last Name:</label>
+              <input type="text" id="last_name" name="last_name" value="{{ request.user.last_name }}">
+              <span class="error" id="lastNameError"></span>
+            </div>
+        </div>
+
+        <div class="row">
+          <div class="group">
+            <label for="phone_number">Phone Number:</label>
+            <input type="tel" id="phone_number" name="phone_number" value="{{ request.user.mobile }}">
+            <span class="error" id="phoneError"></span>
+          </div>
+
+          <div class="group">
+            <label for="adopter_email">Email:</label>
+            <input type="email" id="adopter_email" name="adopter_email" value="{{ request.user.email }}">
+            <span class="error" id="emailError"></span>
+          </div>
+
+          <div class="group">
+            <label for="ownership">Home Ownership Status:</label>
+            <select id="ownership" name="home_ownership">
+                <option value="">--Select--</option>
+                <option value="own" {% if request.user.dwelling_ownership == 'own' %}selected{% endif %}>Own</option>
+                <option value="rent" {% if request.user.dwelling_ownership == 'rent' %}selected{% endif %}>Rent</option>
+                <option value="other" {% if request.user.dwelling_ownership == 'other' %}selected{% endif %}>Other</option>
+            </select>
+            <span class="error" id="ownershipError"></span>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="group">
+            <label for="suburb">Suburb:</label>
+            <input type="text" id="suburb" name="suburb" value="{{ request.user.suburb }}">
+            <span class="error" id="suburbError"></span>
+          </div>
+
+          <div class="group">
+            <label for="state">State:</label>
+            <select id="state" name="state">
+               <option value="">--Select--</option>
+               <option value="NSW" {% if request.user.state == 'NSW' %}selected{% endif %}>NSW</option>
+               <option value="VIC" {% if request.user.state == 'VIC' %}selected{% endif %}>VIC</option>
+               <option value="QLD" {% if request.user.state == 'QLD' %}selected{% endif %}>QLD</option>
+               <option value="WA"  {% if request.user.state == 'WA' %}selected{% endif %}>WA</option>
+            </select>
+            <span class="error" id="stateError"></span>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="group">
+            <label for="dwelling">Type of Dwelling:</label>
+            <select id="dwelling" name="dwelling_type">
+                <option value="">--Select--</option>
+                <option value="house" {% if request.user.dwelling_type == 'house' %}selected{% endif %}>House</option>
+                <option value="unit" {% if request.user.dwelling_type == 'unit' %}selected{% endif %}>Unit</option>
+                <option value="villa" {% if request.user.dwelling_type == 'villa' %}selected{% endif %}>Villa</option>
+            </select>
+            <span class="error" id="dwellingError"></span>
+          </div>
+
+          <div class="group">
+            <label for="yard">Yard Availability / Size:</label>
+            <select id="yard" name="yard_size">
+                <option value="">--Select--</option>
+                <option value="none" {% if request.user.yard_size == 'none' %}selected{% endif %}>No Yard</option>
+                <option value="small" {% if request.user.yard_size == 'small' %}selected{% endif %}>Small</option>
+                <option value="medium" {% if request.user.yard_size == 'medium' %}selected{% endif %}>Medium</option>
+                <option value="large" {% if request.user.yard_size == 'large' %}selected{% endif %}>Large</option>
+            </select>
+            <span class="error" id="yardError"></span>
+          </div>
+        </div>
+
+        <label for="other_pets">Do you have other pets at home?</label><br>
+        <select id="other_pets" name="other_pets">
+          <option value="">--Select--</option>
+          <option value="dogs" {% if request.user.other_pets == 'dogs' %}selected{% endif %}>Dogs</option>
+          <option value="cats" {% if request.user.other_pets == 'cats' %}selected{% endif %}>Cats</option>
+          <option value="rabbits" {% if request.user.other_pets == 'rabbits' %}selected{% endif %}>Rabbits</option>
+          <option value="birds" {% if request.user.other_pets == 'birds' %}selected{% endif %}>Birds</option>
+          <option value="horses" {% if request.user.other_pets == 'horses' %}selected{% endif %}>Horses</option>
+        </select>
+        <span class="error" id="otherPetsError"></span>
+
+        <br><br>
+
+        <label for="children">Any children in the household?</label><br>
+        <select id="children" name="children">
+          <option value="">--Select--</option>
+          <option value="none" {% if request.user.children == 'none' %}selected{% endif %}>None</option>
+          <option value="baby/toddler" {% if request.user.children == 'baby/toddler' %}selected{% endif %}>Baby/Toddler</option>
+          <option value="under10" {% if request.user.children == 'under10' %}selected{% endif %}>Under 10 yrs</option>
+          <option value="teenagers" {% if request.user.children == 'teenagers' %}selected{% endif %}>Teenagers</option>
+        </select>
+        <span class="error" id="childrenError"></span>
+
+        <br><br>
+
+        <label for="reason">Reason for Adopting:</label><br>
+        <textarea id="reason" name="application_reason" rows="4" cols="40"></textarea>
+        <span class="error" id="reasonError"></span>
+        <br><br>
+
+        <button type="submit">Submit Application</button>
+    </form>
+    
+  </div>
+
+<script src="{% static 'adoption/adoptionapplication.js' %}"></script>
+</body>
+</html>

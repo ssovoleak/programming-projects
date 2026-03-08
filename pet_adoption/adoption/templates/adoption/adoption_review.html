@@ -1,0 +1,174 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adoption Review</title>
+<link rel="stylesheet" href="{% static 'adoption/style.css' %}">
+<style>
+/* Basic layout styling */
+.container {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 15px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    background: #f9f9f9;
+    font-family: Arial, sans-serif;
+}
+
+.pet-application-wrapper {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.pet-details, .application-details {
+    flex: 1 1 45%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #fff;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+table th, table td {
+    border: 1px solid #ccc;
+    padding: 8px;
+    text-align: left;
+}
+
+button {
+    padding: 6px 12px;
+    margin-top: 5px;
+}
+
+fieldset {
+    margin-top: 20px;
+}
+
+.message {
+    margin-top: 10px;
+}
+.error {
+    color: red;
+}
+.success {
+    color: green;
+}
+</style>
+</head>
+<body>
+     <header class="navbar">
+        <nav class="navlinks">
+          <a href="index.html">Home</a>
+          <a href="addPetListing.html">Add Pet Listing Form</a>
+          <a href="petSearch.html">Pet Search / Browse Form</a> 
+        </nav>
+    </header>
+    
+    <div class="container">
+        <h2>Adoption Review</h2>
+        
+        <div class="row full-width">
+            <div class="group">
+                <h3>Selected Pet Details</h3>
+                <p>Pet Name: <span id="petName">-</span></p>
+                <p>Species: <span id="petSpecies">-</span></p>
+                <p>Age: <span id="petAge">-</span></p>
+                <p>Gender: <span id="petGender">-</span></p>
+                <p>Breed: <span id="petBreed">-</span></p>
+                <p>Description: <span id="petDescription">-</span></p>
+                <p>Location: <span id="petLocation">Suburb, State</span></p>
+                <p>Adoption Fee: $<span id="petFee">-</span></p>
+                <img id="petPhoto" src="" alt="Pet Photo" style="max-width: 100%; height: auto;">
+            </div>
+            <div class="group">
+                <h3>Chosen Application Details</h3>
+                <p>Adopter Name: <span id="adopterName">-</span></p>
+                <p>Home Ownership: <span id="homeOwnership">-</span></p>
+                <p>Dwelling Type: <span id="dwellingType">-</span></p>
+                <p>Yard Availability/Size: <span id="yardInfo">-</span></p>
+                <p>Other Pets: <span id="otherPets">-</span></p>
+                <p>Children in Household: <span id="childrenHousehold">-</span></p>
+                <p>Reason for Adoption: <span id="adoptionReason">-</span></p>
+            </div>
+        </div>
+        
+        <h3>Applications for Pets</h3>
+        <table id="applicationsTable">
+            <thead>
+                <tr>
+                    <th>Applicant Name</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            
+            <tbody>
+                {% for application in applications %}
+                <tr 
+                    data-app-id="{{ application.application_id }}" 
+                    data-pet-id="{{ application.animal.id }}"
+                    data-adopter="{{ application.adopter.first_name}} {{ application.adopter.last_name}}"
+                    data-home="{{ application.adopter.dwelling_ownership }}"
+                    data-dwelling="{{ application.adopter.dwelling_type }}"
+                    data-yard="{{ application.adopter.yard_size }}"
+                    data-otherpets="{{ application.adopter.other_pets }}"
+                    data-children="{{ application.adopter.children }}"
+                    data-reason="{{ application.application_reason }}"
+                    data-petname="{{ application.animal.name }}"
+                    data-petspecies="{{ application.animal.species }}"
+                    data-petage="{{ application.animal.age }}"
+                    data-petgender="{{ application.animal.sex }}"
+                    data-petbreed="{{ application.animal.breed }}"
+                    data-petdescription="{{ application.animal.description }}"
+                    data-petlocation="{{ application.animal.suburb}}, {{ application.animal.state }}"
+                    data-petfee="{{ application.animal.adoption_fee }}"
+                    data-petphoto="{{ application.animal.photo.url }}">
+                    <td> {{ application.adopter.first_name}} {{ application.adopter.last_name }}</td>
+                    <td> {{ application.decision }}</td>
+                    <td> <button type="button" class="viewAppBtn">View</button></td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="3">No applications available.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        
+        <form id="reviewForm" method="POST" action="{% url 'submit_review' %}" class="row full-width">
+            {% csrf_token %}
+            <input type="hidden" name="application_id" id="applicationId">
+            <fieldset>
+                <legend>Decision</legend>
+                <input type="radio" name="decision" value="approve" id="approve">
+                <label for="approve">Approve</label><br>
+                <input type="radio" name="decision" value="reject" id="reject">
+                <label for="reject">Reject</label><br>
+                <input type="radio" name="decision" value="review" id="review">
+                <label for="review">Review</label>
+            </fieldset>
+            <button type="submit">Submit Decision</button>
+        </form>
+        
+        {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+            <li class="{{ message.tags }}">{{ message }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+        
+        <p id="reviewMessage" class="message"></p>
+    </div>
+    
+    <script src="{% static 'adoption/ReviewAdoptionApplication.js' %}"></script>
+</body>
+</html>

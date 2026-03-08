@@ -1,0 +1,104 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Browse Pets</title>
+    <link rel="stylesheet" href="{% static 'accounts/style2.css' %}">
+</head>
+<body>
+
+<header class="navbar">
+    <nav class="navlinks">
+        <div class="nav-left">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'browse_pets' %}">Browse Pets</a>
+
+            {% if user.is_authenticated %}
+                <a href="{% url 'my_application' %}">My Applications</a>
+            {% else %}
+                <a href="{% url 'register' %}">Register Account</a>
+            {% endif %}
+        </div>
+
+        {% if user.is_authenticated %}
+        <div class="nav-right">
+            Welcome, {{ user.first_name }}
+        <a href="{% url 'logout' %}">Log out</a>
+        {% endif %}</div>
+    </nav>
+</header>
+
+<div class="logo-image">
+    <img src="{% static 'accounts/logo.png' %}" alt="Dog">
+</div>
+
+
+<h1>🐾 Available Pets for Adoption 🐾 </h1>
+
+<!-- SEARCH FORM -->
+<form method="get" class="search-form">
+    <select name="species">
+        <option value="">All Pets</option>
+        <option value="Dog">Dog</option>
+        <option value="Cat">Cat</option>
+        <option value="Rabbit">Rabbit</option>
+        <option value="Bird">Bird</option>
+    </select>
+
+    <input type="number" name="age" placeholder="Age">
+
+    <select name="state">
+        <option value="">All Locations</option>
+        <option value="NSW">NSW</option>
+        <option value="VIC">VIC</option>
+        <option value="QLD">QLD</option>
+        <option value="ACT">ACT</option>
+    </select>
+
+    <button type="submit">Search</button>
+</form>
+
+
+<div class="pet-list">
+    {% for pet in pets %}
+        <div class="pet-card">
+            
+            {% if pet.image %}
+            <div class="pet-image">
+                <img src="{{ pet.image.url }}" alt="{{ pet.name }}">
+            </div>
+            {% endif %}
+
+            
+            <div class="pet-info">
+                <h3>{{ pet.name }}</h3>
+                <p>
+                    Age: {{ pet.age }} <br>
+                    Breed: {{ pet.breed|default:"Unknown" }} <br>
+                    Location: {{ pet.suburb }}, {{ pet.state }}
+                </p>
+
+                <a href="{% url 'pet_detail' pet.pk %}" class="btn">
+                    View Details
+                </a>
+
+                {% if user.is_authenticated and pet.status == "Available" %}
+                   
+                    <form method="get" action="{% url 'adoption_form' %}">
+                        <input type="hidden" name="pet_id" value="{{ pet.id }}">
+                        <button type="submit" class="btn-apply">Apply for this pet</button>
+                    </form>
+                {% elif not user.is_authenticated %}
+                    <a href="{% url 'login' %}" class="btn-apply">Login to apply</a>
+                {% else %}
+                    <span>Not available</span>
+                {% endif %}
+            </div>
+        </div>
+    {% empty %}
+        <p style="text-align:center;">No pets found.</p>
+    {% endfor %}
+</div>
+
+</body>
+</html>

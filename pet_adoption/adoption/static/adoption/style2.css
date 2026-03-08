@@ -1,0 +1,111 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* gradient background reference link :https://cssgradient.io/ */
+body {
+    margin: 0;
+    padding-top: 250px;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #EEAECA, #94BBE9);
+    flex-direction: column;
+}
+
+.container {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 15px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    background: #f9f9f9;
+    font-family: Arial, sans-serif;
+}
+
+.pet-application-wrapper {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.pet-details, .application-details {
+    flex: 1 1 45%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #fff;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+table th, table td {
+    border: 1px solid #ccc;
+    padding: 8px;
+    text-align: left;
+}
+
+button {
+    padding: 6px 12px;
+    margin-top: 5px;
+}
+
+fieldset {
+    margin-top: 20px;
+}
+
+.message {
+    margin-top: 10px;
+}
+.error {
+    color: red;
+}
+.success {
+    color: green;
+}
+
+.navbar {
+    width: 100%;
+    background: linear-gradient(135deg, #EEAECA, #94BBE9);
+    padding: 14px 20px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    position: fixed;
+    top: 0;
+    left: 0;
+}
+
+.navlinks {
+    display: flex;
+    gap: 25px;
+    justify-content: center;
+}
+
+.navlinks a {
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 6px 10px;
+    transition: 0.2s ease;
+    border-radius: 6px;
+}
+
+/* Hover effect for nav links */
+.navlinks a:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.nav-right {
+font-weight: 500; 
+color:white;
+}
+

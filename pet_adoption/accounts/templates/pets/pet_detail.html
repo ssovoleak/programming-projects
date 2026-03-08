@@ -1,0 +1,64 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ pet.name }}</title>
+    <link rel="stylesheet" href="{% static 'accounts/style2.css' %}">
+</head>
+
+<body>
+
+<header class="navbar">
+    <nav class="navlinks">
+        <div class="nav-left">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'browse_pets' %}">Browse Pets</a>
+
+            {% if user.is_authenticated %}
+                <a href="{% url 'my_application' %}">My Applications</a>
+            {% else %}
+                <a href="{% url 'register' %}">Register Account</a>
+            {% endif %}
+        </div>
+
+        {% if user.is_authenticated %}
+        <div class="nav-right">
+            Welcome, {{ user.first_name }}
+        <a href="{% url 'logout' %}">Log out</a>
+        {% endif %}</div>
+    </nav>
+</header>
+
+<div class="pet-detail-wrapper">
+
+    <div class="pet-detail-card">
+
+        <div class="pet-detail-image">
+            {% if pet.image %}
+                <img src="{{ pet.image.url }}" alt="{{ pet.name }}">
+            {% endif %}
+        </div>
+        
+        <div class="pet-detail-info">
+            <h2>{{ pet.name }}</h2>
+
+            <p><strong>Age:</strong> {{ pet.age }}</p>
+            <p><strong>Breed:</strong> {{ pet.breed }}</p>
+            <p><strong>Species:</strong> {{ pet.species }}</p>
+            <p><strong>Location:</strong> {{ pet.suburb }}, {{ pet.state }}</p>
+            <p><strong>Adoption Fee:</strong> ${{ pet.adoption_fee }}</p>
+            <p><strong>Status:</strong> {{ pet.status }}</p>
+
+            <p>{{ pet.description }}</p>
+
+            <a href="{% url 'adoption_form' %}?pet_id={{ pet.id }}" class="action-btn">
+                   Apply for Adoption
+             </a>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

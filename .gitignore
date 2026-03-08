@@ -1,0 +1,8 @@
+# ignore the virtual environment .venv
+# change the name of the virtual environment on the next line if you are using a different name
+.venv/
+db.sqlite3
+*.pyc
+__pycache__/
+
+# ignore other files and folders below as needed

@@ -1,0 +1,71 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Adoption Applications</title>
+    <link rel="stylesheet" href="{% static 'adoption/application.css' %}">
+</head>
+<body>
+
+<!-- Paw overlays -->
+<img src="{% static 'accounts/left-index.png' %}" alt="Left paw overlay" class="paw-overlay-left">
+<img src="{% static 'accounts/right-index.png' %}" alt="Right paw overlay" class="paw-overlay-right">
+
+<header class="navbar">
+    <nav class="navlinks">
+        <div class="nav-left">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'browse_pets' %}">Browse Pets</a>
+        </div>
+
+        {% if user.is_authenticated %}
+        <div class="nav-right">
+            Welcome, {{ user.first_name }}
+        <a href="{% url 'logout' %}">Log out</a>
+        {% endif %}</div>
+    </nav>
+</header>
+
+<div class="container">
+    <h2>🐾 My Adoption Applications 🐾</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert-success">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+    
+    {% if applications %}
+        {% for application in applications %}
+            <div class="application-card">
+                {% if application.animal.image %}
+                      <div class="pet-image">
+                        <img src="{{ application.animal.image.url }}" alt="{{ application.animal.name }}">
+                      </div>
+                {% endif %}
+
+                <h3>{{ application.animal.name }}</h3>
+
+                <p><strong>Reason:</strong><br>
+                    {{ application.application_reason }}
+                </p>
+
+                <p class="status {{ application.decision|lower }}">
+                    Status: {{ application.decision }}
+                </p> 
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>You have not submitted any adoption applications yet.</p>
+    {% endif %}
+</div>
+
+<div style="text-align: center; margin: 40px 0;">
+    <a href="{% url 'home' %}" class="return-home-btn">Return Home</a>
+</div>
+
+</body>
+</html>

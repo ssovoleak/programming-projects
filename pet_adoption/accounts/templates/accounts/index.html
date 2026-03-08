@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="{% static 'accounts/style_index.css' %}">
+<title>Penny's Pet Rescue - Home</title>
+<style>
+    /* cant get it to work on style page */
+    .container .dog-image {
+    flex: 1;
+    background: url("{% static 'accounts/puppy-png-34503.png' %}") center/cover no-repeat;
+    min-width: 300px; 
+    }
+</style>
+</head>
+
+<body>
+
+<!-- Nav Bar -->
+<header class="navbar">
+    <nav class="navlinks">
+        <div class="nav-left">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'browse_pets' %}">Browse Pets</a>
+
+            {% if not user.is_authenticated %}
+                <a href="{% url 'register' %}">Register</a>
+                <a href="{% url 'login' %}">Login</a>
+            {% else %}
+                <a href="{% url 'my_application' %}">My Applications</a>
+            {% endif %}
+        </div>
+
+        {% if user.is_authenticated %}
+            <div class="nav-right">
+                <span class="welcome-user">Welcome, {{ user.first_name }}</span>
+                <a href="{% url 'logout' %}">Logout</a>
+            </div>
+        {% endif %}
+    </nav>
+</header>
+
+<img src="{% static 'accounts/logo.png' %}" alt="Penny's Pet Rescue Logo" class="site-logo-large">
+
+<!-- Paw overlays -->
+<img src="{% static 'accounts/left-index.png' %}" alt="Left paw overlay" class="paw-overlay-left">
+<img src="{% static 'accounts/right-index.png' %}" alt="Right paw overlay" class="paw-overlay-right">
+
+
+<div class="container">
+    
+    <div class="dog-image"></div>
+
+    <div class="content">
+        {% if user.is_authenticated %}
+            <h3>Welcome, {{ user.first_name }} {{ user.last_name }}!</h3>
+        {% else %}
+            <h3>Welcome to Penny's Pet Rescue!</h3>
+        {% endif %}
+
+        <p class="description">
+            Penny's Pet Rescue is dedicated to helping pets find loving homes across Australia. 
+            Our mission is to rescue, rehabilitate, and rehome animals in need, while supporting our 
+            community with resources, education, and guidance on responsible pet ownership. 
+            We work tirelessly to ensure every animal receives the care, attention, and love they deserve. 
+            From puppies and kittens to adult dogs, cats, and small animals,our goal is to match each pet with a family that can provide a safe and nurturing environment.
+        </p>
+
+        <p class="description">Helping pets find forever homes nationwide has never been more rewarding! Use the links 
+            below to browse our available pets, register an account, 
+            or submit your adoption application today.</p>
+
+<div class="form-links">
+    <a class="form-link" href="{% url 'browse_pets' %}">Pet Search / Browse Form</a>
+
+    {% if not user.is_authenticated %}
+        <a class="form-link" href="{% url 'register' %}">Register Account</a>
+        <a class="form-link" href="{% url 'login' %}">Login</a>
+    {% else %}
+        <a class="form-link" href="{% url 'my_application' %}">My Adoption Application</a>
+        <a class="form-link" href="{% url 'logout' %}">Logout</a>
+    {% endif %}
+</div>
+
+    </div>
+</div>
+
+<!-- Available Pets Preview -->
+<section class="available-pets">
+    <h2>🐾 Some of Our Lovely Pets 🐾</h2>
+
+    <div class="pet-cards">
+        <div class="pet-card">
+            <img src="{% static 'accounts/dog3.webp' %}" alt="Buddy the Dog">
+            <h4>bubby</h4>
+            <p>Friendly | 2 years old | Dog</p>
+        </div>
+
+        <div class="pet-card">
+            <img src="{% static 'accounts/b2x38v4tosv93ztxvbz8.jpg' %}" alt="Luna the Cat">
+            <h4>Luna</h4>
+            <p>Calm | 1 year old | Cat</p>
+        </div>
+
+        <div class="pet-card">
+            <img src="{% static 'accounts/dog2.jpg' %}" alt="Max the Dog">
+            <h4>Max</h4>
+            <p>Playful | 3 years old | Dog</p>
+        </div>
+    </div>
+
+    <a class="form-link" href="{% url 'browse_pets' %}">View All Available Pets</a>
+</section>
+
+<!-- How to Adopt a Pet -->
+<section class="adoption-info">
+    <h2> How to Adopt a Pet 𓃠</h2>
+    <ol>
+        <li><strong>Browse Pets</strong> – View available pets and find one that suits your lifestyle.</li>
+        <li><strong>Create an Account</strong> – Register or log in to submit an adoption application.</li>
+        <li><strong>Submit Application</strong> – Complete the adoption form with your details.</li>
+        <li><strong>Application Review</strong> – Our staff review your application carefully.</li>
+        <li><strong>Meet & Greet</strong> – Meet the pet (in person or virtually).</li>
+        <li><strong>Adoption Approval</strong> – Once approved, final paperwork is completed.</li>
+        <li><strong>Take Your Pet Home</strong> 🐾</li>
+    </ol>
+</section>
+
+<footer>
+    <p>© 2025 Penny's Pet Rescue</p>
+</footer>
+
+</body>
+</html>
+
